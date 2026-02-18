@@ -1,0 +1,564 @@
+:root {
+    /* Color Palette - Light Mode */
+    --bg-color: #f4f4f4;
+    --text-color: #333333;
+    --accent-color: #d9fba3;
+    --accent-color-hover: #c4e88f;
+    --white: #ffffff;
+    --dark-green: #2a3b2a;
+    --card-bg: #ffffff;
+    --border-color: rgba(0, 0, 0, 0.05);
+    --shadow-color: rgba(0, 0, 0, 0.05);
+
+    /* Typography */
+    --font-primary: 'Inter', sans-serif;
+
+    /* Spacing */
+    --container-width: 1100px;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+}
+
+[data-theme='dark'] {
+    /* Color Palette - Dark Mode */
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --accent-color: #d9fba3;
+    --accent-color-hover: #c4e88f;
+    --white: #e0e0e0; /* Re-mapped for specific uses if needed, but mainly we use card-bg */
+    --dark-green: #d9fba3; /* Accent text becomes the bright green */
+    --card-bg: #1e1e1e;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* Header */
+.main-header {
+    padding: 1.5rem 0;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+    color: var(--text-color);
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.main-nav a {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+.main-nav a:hover, 
+.valid-nav-link:hover {
+    color: var(--accent-color-hover);
+    /* In dark mode, lighter green. In light mode, maybe dark green? Original was dark-green. */
+    opacity: 0.8;
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 80px;
+    /* Header offset */
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    z-index: 10;
+}
+
+/* Hero Text */
+.hero-text {
+    max-width: 600px;
+}
+
+.greeting {
+    display: inline-block;
+    background: var(--card-bg);
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    font-size: 0.9rem;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+    color: var(--text-color);
+}
+
+.hero-title .highlight {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-title .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background: var(--accent-color);
+    z-index: -1;
+    opacity: 0.7;
+    border-radius: 4px;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    color: var(--text-color); /* Was #555 */
+    opacity: 0.8;
+    font-weight: 400;
+    max-width: 90%;
+}
+
+/* Buttons */
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: #333; /* Always dark text on the accent color for contrast */
+    border: 2px solid var(--accent-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color-hover);
+    border-color: var(--accent-color-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(217, 251, 163, 0.4);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 2px solid var(--accent-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-color);
+    color: #333;
+    transform: translateY(-2px);
+}
+
+.btn.small {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* Hero Visual */
+.hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 450px;
+    height: 450px;
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    animation: morph 8s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 20px 40px var(--shadow-color);
+}
+
+.visual-accent-circle {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 150px;
+    height: 150px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0.8;
+}
+
+@keyframes morph {
+    0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+/* Background Shapes */
+.bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+}
+
+.shape-1 {
+    top: -10%;
+    right: -5%;
+    width: 600px;
+    height: 600px;
+    background: rgba(217, 251, 163, 0.15); /* Keep tint */
+}
+
+.shape-2 {
+    bottom: -10%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.5); /* In dark mode this might need adjustment */
+}
+[data-theme='dark'] .shape-2 {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Footer */
+.main-footer {
+    padding: 2rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.social-links a:hover {
+    color: var(--accent-color);
+}
+
+/* Experience Section */
+.experience-section {
+    padding: var(--spacing-lg) 0;
+    background: var(--card-bg); /* Use card-bg instead of white */
+    position: relative;
+    border-radius: 40px 40px 0 0;
+    margin-top: -40px;
+    z-index: 20;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.02);
+}
+
+.experience-container {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--text-color);
+    letter-spacing: -1px;
+}
+
+.company-block {
+    background: var(--bg-color);
+    padding: 2rem;
+    border-radius: 20px;
+    border-left: 5px solid var(--accent-color);
+}
+
+.company-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--text-color); /* Was dark-green, but strictly text color is safer in dark mode unless highlighting */
+}
+
+.role-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    opacity: 0.9;
+}
+
+.date-badge {
+    display: inline-block;
+    background: var(--card-bg);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-color);
+    opacity: 0.7;
+    box-shadow: 0 2px 5px var(--shadow-color);
+}
+
+.experience-details {
+    padding-top: 1rem;
+}
+
+.responsibility-list li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+    color: var(--text-color);
+    opacity: 0.8; /* Slightly lighter text */
+}
+
+.responsibility-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(217, 251, 163, 0.3);
+}
+
+/* Work Portfolio Section */
+.work-section {
+    padding: var(--spacing-lg) 0;
+    background: var(--bg-color);
+}
+
+.work-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    transition: transform 0.3s ease;
+    background-color: var(--card-bg);
+}
+
+.gallery-img:hover {
+    transform: scale(1.02);
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.section-subtitle {
+    margin-bottom: 2rem;
+    color: var(--text-color);
+    opacity: 0.7;
+    font-size: 1.1rem;
+}
+
+.project-divider {
+    margin-top: 5rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 5rem;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+    }
+
+    .hero-text {
+        margin: 0 auto;
+        order: 1; /* Match style.css manual correction or original */
+    }
+
+    .hero-visual {
+        order: 2;
+        margin-top: -2rem;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .image-wrapper {
+        width: 350px;
+        height: 350px;
+        margin: 0 auto;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .experience-container {
+        grid-template-columns: 1fr; /* Stack experience */
+        gap: 2rem;
+    }
+
+    /* Fixed grid for mobile experience */
+    .company-block-wrapper, 
+    .experience-details {
+       /* ensure they flow naturally */
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .gallery-grid {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .main-nav {
+         /* Simple mobile nav handling if needed, or rely on flex wrap */
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .main-nav ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Utility for Toggle Button */
+.theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background-color: var(--border-color);
+}
